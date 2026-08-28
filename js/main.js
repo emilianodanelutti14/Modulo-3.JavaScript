@@ -1,70 +1,49 @@
 
-const IMPUESTO_TURISMO = 25;
+const productosPeluqueria = ["Shampoo Keratina", "Acondicionador Brillo", "Tintura 7.1", "Crema de Peinar", "Tintura 6.1"];
+console.log("Inventario Inicial:", productosPeluqueria);
 
-function calcularCostoEstadia(precioPorNoche, cantidadDias) {
-  const costoBase = precioPorNoche * cantidadDias;
-  return costoBase; 
+productosPeluqueria.push("Fijador Extra Fuerte"); 
+
+productosPeluqueria.unshift("Tratamiento Anticaída"); 
+
+console.log("Inventario tras reponer stock:", productosPeluqueria);
+
+console.log("Producto a modificar:", productosPeluqueria[3]); 
+
+productosPeluqueria[3] = "Tintura 8.1 (Rubio Claro)"; 
+console.log("Inventario corregido:", productosPeluqueria);
+
+
+let productoBuscar = prompt("Ingrese el nombre del producto de peluquería que desea buscar:");
+
+if (productosPeluqueria.includes(productoBuscar)) {
+    let indiceEncontrado = productosPeluqueria.indexOf(productoBuscar);
+    alert(`¡Éxito! El producto '${productoBuscar}' existe y está en el índice: ${indiceEncontrado}`);
+    console.log(`Búsqueda: '${productoBuscar}' encontrado en índice ${indiceEncontrado}`);
+} else {
+    alert(`El producto '${productoBuscar}' no se encuentra en el inventario.`);
+    console.log(`Búsqueda: '${productoBuscar}' no existe en el array.`);
 }
-
-const evaluarDescuentoPorDias = function(montoEstadia, diasTotales) {
-  
-  if (diasTotales > 5) {
-    const descuento = montoEstadia * 0.10;
-    alert("Se aplicó un 10% de descuento por estadía prolongada.");
-    return montoEstadia - descuento;
-  } else {
-    alert("No se registran descuentos aplicables para esta cantidad de días.");
-    return montoEstadia; 
-  }
-};
+let indiceModificar = parseInt(prompt("Ingrese el número de índice que desea cambiar (0 a " + (productosPeluqueria.length - 1) + "):"));
 
 
-const calcularPrecioFinalConImpuestos = (montoNeto) => montoNeto + (montoNeto * (IMPUESTO_TURISMO / 100));
-
-
-function iniciarSimulador() {
-  alert("¡Bienvenido al Simulador de Presupuesto de Viajes!");
-
-  let continuar = true;
-
-  while (continuar) {
+if (!isNaN(indiceModificar) && indiceModificar >= 0 && indiceModificar < productosPeluqueria.length) {
     
-    let destino = prompt("Ingrese el nombre del destino (ej: Bariloche, Mendoza, Cordoba):");
-    let precioNoche = parseFloat(prompt(`¿Cuál es el precio por noche en ${destino}? ($)`));
-    let dias = parseInt(prompt("¿Cuántas noches se va a hospedar?"));
-
-    if (isNaN(precioNoche) || isNaN(dias) || dias <= 0 || precioNoche <= 0) {
-      alert("Ingrese valores numéricos válidos mayores a cero.");
-      continue; 
-    }
-
-    const subtotalEstadia = calcularCostoEstadia(precioNoche, dias);
     
-    const estadiaConDescuento = evaluarDescuentoPorDias(subtotalEstadia, dias);
+    let nuevoProducto = prompt(`El producto actual en el índice ${indiceModificar} es '${productosPeluqueria[indiceModificar]}'. Ingrese el nuevo nombre:`);
     
-    const totalFacturaFinal = calcularPrecioFinalConImpuestos(estadiaConDescuento);
-
-    const mensajeResumen = `
-     RESUMEN DE COTIZACIÓN (${destino})
-    • Noches reservadas: ${dias}
-    • Subtotal bruto: $${subtotalEstadia.toFixed(2)}
-    • Total neto (con descuentos): $${estadiaConDescuento.toFixed(2)}
-    • Total final (con %${IMPUESTO_TURISMO} de tasas): $${totalFacturaFinal.toFixed(2)}
-    `;
-
-    alert(mensajeResumen);
-    console.log(mensajeResumen);
-
-    let respuesta = prompt("¿Desea cotizar otro destino? (escriba 'si' para continuar, o cualquier otra tecla para salir)");
+    productosPeluqueria.splice(indiceModificar, 1, nuevoProducto);
     
-    if (respuesta.toLowerCase() !== "si") {
-      continuar = false; 
-    }
-  }
+    alert("¡Inventario actualizado con éxito!");
+    console.log(productosPeluqueria);
 
-  alert("¡Gracias por usar el simulador! Tu presupuesto ha sido guardado con éxito.");
-  console.log("SIMULADOR FINALIZADO ");
+} else {
+    alert("Índice no válido. No se realizaron cambios.");
+}
+function reportarInventario(productosProductos) {
+console.log("LISTA DE STOCK DISPONIBLE EN SALÓN");
+for (const producto of productosPeluqueria) {
+    console.log(`Producto: ${producto}`);
  }
-
-
-iniciarSimulador();
+}
+reportarInventario(productosPeluqueria);
